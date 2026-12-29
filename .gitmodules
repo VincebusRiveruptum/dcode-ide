@@ -1,0 +1,5 @@
+# .gitmodules
+# DOS Stuff
+[submodule "platform/dos/video/vidlib"]
+	path = platform/dos/video/vidlib
+	url = git@github.com:VincebusRiveruptum/vidlib.git

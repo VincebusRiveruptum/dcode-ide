@@ -37,14 +37,7 @@ void hal_vid_refresh(void);
 void hal_vid_putCursor(unsigned char x, unsigned char y);
 
 /* Low-level register/assembly operations */
-void hal_vid_set25Lines(void);
-void hal_vid_set43Lines(void);
-void hal_vid_set50Lines(void);
-void hal_vid_set80x60(void);
-void hal_vid_set132x25(void);
-void hal_vid_set132x43(void);
-void hal_vid_set132x50(void);
-void hal_vid_set132x60(void);
+
 unsigned short hal_vid_getVideoBufferSize(void);
 
 #endif

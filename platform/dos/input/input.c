@@ -11,7 +11,7 @@ static void ( __interrupt __far *oldKeyISR)();
 static unsigned char extended = 0;
 
 static void __interrupt __far keyISR() {
-    unsigned char sc = inPortb(0x60);
+    unsigned char sc = (unsigned char)inp(0x60);
     inp_scanCode = sc;
 
     if (sc == 0xE0) {
@@ -42,7 +42,7 @@ static void __interrupt __far keyISR() {
         sc == (HAL_KEY_DELETE | 0x80) ||
         (inp_state[HAL_KEY_LCTRL] && inp_state[HAL_KEY_C])
     ) {
-        outPortb(0x20, 0x20); /* Acknowledge PIC */
+        outp(0x20, 0x20); /* Acknowledge PIC */
         
         return;
     }

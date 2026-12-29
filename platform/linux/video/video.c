@@ -85,15 +85,6 @@ void hal_vid_cycleVideoModes(void) {
     hal_vid_setVideoMode(v_currentMode, HAL_SHOW_MSG);
 }
 
-void hal_vid_set25Lines(void) { hal_vid_setVideoMode(HAL_VID_80X25, HAL_NO_MSG); }
-void hal_vid_set43Lines(void) { hal_vid_setVideoMode(HAL_VID_80X43, HAL_NO_MSG); }
-void hal_vid_set50Lines(void) { hal_vid_setVideoMode(HAL_VID_80X50, HAL_NO_MSG); }
-void hal_vid_set80x60(void) {}
-void hal_vid_set132x25(void) {}
-void hal_vid_set132x43(void) {}
-void hal_vid_set132x50(void) { hal_vid_setVideoMode(HAL_VID_132X50, HAL_NO_MSG); }
-void hal_vid_set132x60(void) { hal_vid_setVideoMode(HAL_VID_132X60, HAL_NO_MSG); }
-
 unsigned short hal_vid_getVideoBufferSize(void) {
     return VIDEO_COLS * VIDEO_ROWS;
 }

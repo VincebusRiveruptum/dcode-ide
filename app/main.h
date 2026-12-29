@@ -20,7 +20,6 @@
 /* PLATFORM SPECIFIC (DOS DRIVERS) */
 #if defined(__MSDOS__) || defined(__WATCOMC__)
 #include "../platform/dos/input/input.h"
-#include "../platform/dos/video/video.h"
 #include "../platform/dos/fs/fs.h"
 #endif
 

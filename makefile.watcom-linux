@@ -22,7 +22,7 @@ CORE_OBJS_3 = $(OBJDIR)/f_base.obj $(OBJDIR)/f_worksp.obj $(OBJDIR)/f_qopen.obj 
 
 CORE_OBJS = $(CORE_OBJS_1) $(CORE_OBJS_2) $(CORE_OBJS_3) 
 
-HAL_OBJS = $(DEPSDIR)/vgaregs.obj $(DEPSDIR)/input.obj $(DEPSDIR)/hal_ms.obj $(DEPSDIR)/mouse.obj
+HAL_OBJS = $(DEPSDIR)/dosmem.obj $(DEPSDIR)/vidlib.obj $(DEPSDIR)/input.obj $(DEPSDIR)/hal_ms.obj $(DEPSDIR)/mouse.obj
 
 # ===== CAMBIO AQUÍ: El .exe solo depende de DEPS_LIB + CORE_OBJS =====
 
@@ -92,8 +92,12 @@ $(DEPSDIR)/hal_ms.obj: ./hal/hal_ms.c $(CFLAGS_LNK)
 $(DEPSDIR)/mouse.obj: ./platform/dos/mouse/mouse.c $(CFLAGS_LNK)
 	$(CC) @$(CFLAGS_LNK) -fo=$@ ./platform/dos/mouse/mouse.c
 
-$(DEPSDIR)/vgaregs.obj: ./platform/dos/video/vgaregs.c $(CFLAGS_LNK)
-	$(CC) @$(CFLAGS_LNK) -fo=$@ ./platform/dos/video/vgaregs.c
+# vidlib needs Watcom extensions (pragma pack push/pop), -ze overrides -za
+$(DEPSDIR)/vidlib.obj: ./platform/dos/video/vidlib/vidlib.c $(CFLAGS_LNK)
+	$(CC) @$(CFLAGS_LNK) -ze -fo=$@ ./platform/dos/video/vidlib/vidlib.c
+
+$(DEPSDIR)/dosmem.obj: ./platform/dos/video/vidlib/dosmem.c $(CFLAGS_LNK)
+	$(CC) @$(CFLAGS_LNK) -ze -fo=$@ ./platform/dos/video/vidlib/dosmem.c
 
 # CORE
 
@@ -160,7 +164,7 @@ $(OBJDIR)/draw.obj: ./core/draw/draw.c $(CFLAGS_LNK)
 	$(CC) @$(CFLAGS_LNK) -fo=$@ ./core/draw/draw.c
 
 $(OBJDIR)/video.obj: ./platform/dos/video/video.c $(CFLAGS_LNK)
-	$(CC) @$(CFLAGS_LNK) -fo=$@ ./platform/dos/video/video.c
+	$(CC) @$(CFLAGS_LNK) -ze -fo=$@ ./platform/dos/video/video.c
 
 $(OBJDIR)/main.obj: ./app/main.c $(CFLAGS_LNK)
 	$(CC) @$(CFLAGS_LNK) -fo=$@ ./app/main.c

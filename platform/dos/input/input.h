@@ -12,7 +12,6 @@
 #include <stdarg.h>
 
 #include "../../../hal/hal_inp.h"
-#include "../video/vgaregs.h"
 
 #ifndef __cplusplus
 

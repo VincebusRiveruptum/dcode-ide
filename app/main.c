@@ -193,7 +193,7 @@ int main(int argc, char *argv[]){
 	
 	hal_inp_closeKeyboard();
 	dw_cls(textmemptr);
-	hal_vid_set25Lines();
+	hal_vid_close();
 	log_shutdown();
 	printf("%s\n", ed_getRandomWord());
 	return 0;

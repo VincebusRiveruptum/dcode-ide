@@ -22,7 +22,7 @@ void ed_shellSpawn(){
     
     hal_inp_closeKeyboard();
 
-    hal_vid_set25Lines();
+    hal_vid_setVideoMode(HAL_VID_80X25, HAL_NO_MSG);
     dw_cls(textmemptr);
 
     /* TODO: SAVE FILE */
